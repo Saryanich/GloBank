@@ -177,6 +177,38 @@
             .header { flex-wrap:wrap; gap:12px; }
         }
 
+    
+        /* GloBank admin visual refresh — presentation only */
+        :root { --gb-blue:#2457f5; --gb-ink:#172033; --gb-muted:#7b8497; --gb-line:#e8ecf4; }
+        body { background:radial-gradient(ellipse at 50% -12%,#e5edff 0%,#f4f6fb 48%,#f7f8fc 100%);color:var(--gb-ink); }
+        .card { background:rgba(255,255,255,.97);border:1px solid #e8edf5;border-radius:26px;box-shadow:0 12px 34px rgba(28,48,91,.055),0 2px 7px rgba(28,48,91,.035); }
+        .logo-title { color:var(--gb-ink);font-weight:750;letter-spacing:-.6px; }
+        .logo-img { border-radius:14px;box-shadow:0 5px 14px rgba(36,87,245,.14); }
+        .admin-badge { background:#edf2ff;color:#2457f5;font-weight:700;padding:6px 12px; }
+        .btn { min-height:42px;border-radius:13px;font-weight:650; }
+        .btn-primary { background:linear-gradient(135deg,#3268ff,#204fe8);box-shadow:0 5px 13px rgba(36,87,245,.16); }
+        .btn-outline { background:#f7f9fd;border-color:#e7ebf3;color:#34415a; }
+        .main-tabs { border:0;background:#eef2f9;border-radius:17px;padding:5px;gap:5px; }
+        .main-tab { border-radius:13px;padding:12px 18px;font-size:14px; }
+        .main-tab.active { background:#fff;color:#2457f5;box-shadow:0 2px 8px rgba(25,45,90,.09); }
+        .tabs { gap:7px; }
+        .tab { border-radius:13px;background:#f5f7fb;padding:11px 16px;font-weight:650; }
+        .tab.active { background:#2457f5;color:#fff;box-shadow:0 5px 13px rgba(36,87,245,.16); }
+        .loan-card,.order-card { background:#f9faff;border:1px solid #e8edf6;border-radius:20px;padding:20px; }
+        .loan-header,.order-header { border-color:#e9edf5; }
+        .detail-label { color:#8992a4; }
+        .detail-value { color:#26334c;font-weight:650; }
+        .stat-card { border-radius:20px;box-shadow:0 8px 18px rgba(36,87,245,.12); }
+        @media(max-width:600px) {
+            body { padding:12px; }
+            .card { padding:19px 15px;border-radius:22px; }
+            .main-tabs { display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); }
+            .main-tab { padding:11px 6px;font-size:13px; }
+            .tabs { display:flex;overflow-x:auto;flex-wrap:nowrap;padding-bottom:5px; }
+            .tab { flex:0 0 auto;white-space:nowrap; }
+            .loan-card,.order-card { padding:16px; }
+        }
+
     </style>
 </head>
 <body>
