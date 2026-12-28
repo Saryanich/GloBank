@@ -162,6 +162,21 @@
             .stats { grid-template-columns: repeat(2, 1fr); }
             .header { flex-direction: column; text-align: center; }
         }
+    
+        html, body { width:100%; max-width:100%; overflow-x:hidden; }
+        .admin-container { width:100%; max-width:1100px; min-width:0; }
+        .card, .loan-card { min-width:0; }
+        .loan-details, .detail-item, .loan-header { overflow-wrap:anywhere; }
+        @media (max-width:600px) {
+            body { padding:12px; }
+            .card { padding:18px 14px; border-radius:20px; }
+            .tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+            .tab { min-width:0; white-space:normal; line-height:1.25; padding:10px 6px; }
+            .loan-actions { display:flex; flex-direction:column; }
+            .loan-actions .btn { width:100%; }
+            .header { flex-wrap:wrap; gap:12px; }
+        }
+
     </style>
 </head>
 <body>
@@ -371,7 +386,7 @@
         window.adminApproveLoan = async (loanId) => { if (confirm('Одобрить займ?')) { await updateDoc(doc(db, "loans", loanId), { status: "waiting_user_signature" }); alert('✅ Займ одобрен!'); loadLoans(currentLoansTab); } };
         window.adminRejectLoan = async (loanId) => { const reason = prompt('Причина отказа:'); if (reason) await updateDoc(doc(db, "loans", loanId), { status: "rejected", rejectedReason: reason }); loadLoans(currentLoansTab); };
         window.adminDeleteLoan = async (loanId) => { if (confirm('Удалить?')) await deleteDoc(doc(db, "loans", loanId)); loadLoans(currentLoansTab); };
-        window.showTab = (tab) => { currentLoansTab = tab; document.querySelectorAll('#loansSection .tab').forEach(t => t.classList.remove('active')); event.target.classList.add('active'); loadLoans(tab); };
+        window.showTab = (tab) => { currentLoansTab = tab; document.querySelectorAll('#loansSection .tab').forEach(button => { button.classList.toggle('active', button.getAttribute('onclick') === `showTab('${tab}')`); }); loadLoans(tab); };
 
         window.logout = async () => { await signOut(auth); window.location.href = 'index.html'; };
 
