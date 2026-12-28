@@ -132,6 +132,38 @@
             margin-left: 10px;
         }
         @media (max-width: 480px) { body { padding: 12px; } .card { padding: 20px; } .app-header { flex-direction: column; align-items: flex-start; } }
+    
+        /* Responsive layout refinement */
+        html { width:100%; overflow-x:hidden; -webkit-text-size-adjust:100%; }
+        body { width:100%; max-width:100%; overflow-x:hidden; padding:16px; }
+        .app-container { width:100%; max-width:560px; min-width:0; }
+        .card { min-width:0; border-radius:24px; padding:24px; }
+        .app-header, .user-block { min-width:0; max-width:100%; }
+        .user-block { flex:1 1 100%; }
+        .user-info-block { min-width:0; flex:1; }
+        .user-info-block h3 { overflow-wrap:anywhere; word-break:break-word; line-height:1.25; }
+        .global-id-badge { max-width:100%; white-space:normal; overflow-wrap:anywhere; word-break:break-all; }
+        .tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+        .tab { min-width:0; padding:12px 8px; line-height:1.25; white-space:normal; }
+        .ai-card { line-height:1.45; overflow-wrap:anywhere; }
+        input, textarea, button { max-width:100%; }
+        .signature-actions { flex-wrap:wrap; }
+        .signature-actions button { min-width:0; }
+        .footer { overflow-wrap:anywhere; }
+        @media (max-width:480px) {
+            body { padding:12px; }
+            .card { padding:20px 16px; border-radius:22px; }
+            .app-header { flex-direction:row; align-items:center; }
+            .user-block { flex:1 1 100%; gap:10px; }
+            .user-avatar { flex:0 0 48px; }
+            .user-info-block h3 { font-size:15px; }
+            .global-id-badge { font-size:12px; padding:7px 10px; }
+            .section-title { font-size:19px; }
+            .signature-actions { flex-direction:column; }
+            .signature-actions button { width:100%; }
+            .modal-content { width:calc(100% - 24px); max-width:none; padding:18px; }
+        }
+
     </style>
 </head>
 <body>
@@ -290,6 +322,7 @@
         let currentLoanId = null;
         let signatureCanvas = null;
         let signatureCtx = null;
+        let hasUserSignature = false;
         let userProfile = null;
 
         function initSignatureCanvas() {
@@ -313,15 +346,16 @@
                 const clientY = e.clientY || (e.touches ? e.touches[0].clientY : 0);
                 return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
             };
-            signatureCanvas.addEventListener('mousedown', (e) => { drawing = true; const {x,y} = getPos(e); signatureCtx.beginPath(); signatureCtx.moveTo(x, y); });
+            signatureCanvas.addEventListener('mousedown', (e) => { hasUserSignature = true; drawing = true; const {x,y} = getPos(e); signatureCtx.beginPath(); signatureCtx.moveTo(x, y); });
             signatureCanvas.addEventListener('mousemove', (e) => { if (!drawing) return; const {x,y} = getPos(e); signatureCtx.lineTo(x, y); signatureCtx.stroke(); });
             signatureCanvas.addEventListener('mouseup', () => { drawing = false; });
-            signatureCanvas.addEventListener('touchstart', (e) => { e.preventDefault(); drawing = true; const {x,y} = getPos(e); signatureCtx.beginPath(); signatureCtx.moveTo(x, y); });
+            signatureCanvas.addEventListener('touchstart', (e) => { e.preventDefault(); hasUserSignature = true; drawing = true; const {x,y} = getPos(e); signatureCtx.beginPath(); signatureCtx.moveTo(x, y); });
             signatureCanvas.addEventListener('touchmove', (e) => { e.preventDefault(); if (!drawing) return; const {x,y} = getPos(e); signatureCtx.lineTo(x, y); signatureCtx.stroke(); });
             signatureCanvas.addEventListener('touchend', () => { drawing = false; });
         }
 
         window.clearSignature = () => {
+            hasUserSignature = false;
             signatureCtx.fillStyle = 'white';
             signatureCtx.fillRect(0, 0, 300, 300);
         };
@@ -338,6 +372,7 @@
         };
 
         window.confirmAndSaveSignature = async () => {
+            if (!signatureCanvas || !hasUserSignature) { alert('Сначала поставьте подпись в поле.'); return; }
             const confirmMsg = confirm('Вы уверены, что хотите подписать договор?\n\nПосле подписания изменить подпись будет нельзя.');
             if (!confirmMsg) return;
             
