@@ -164,6 +164,75 @@
             .modal-content { width:calc(100% - 24px); max-width:none; padding:18px; }
         }
 
+    
+        /* GloBank visual refresh — presentation only */
+        :root { color-scheme: light; --gb-blue:#2457f5; --gb-blue-dark:#1744d8; --gb-ink:#172033; --gb-muted:#7b8497; --gb-line:#e8ecf4; }
+        body {
+            background: radial-gradient(ellipse at 50% -12%, #e5edff 0%, #f4f6fb 48%, #f7f8fc 100%);
+            color:var(--gb-ink); padding:clamp(12px,3vw,28px);
+            font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;
+        }
+        .app-container { max-width:520px; }
+        .card {
+            background:rgba(255,255,255,.96); border:1px solid rgba(224,231,243,.9);
+            border-radius:28px; padding:clamp(20px,5vw,28px); margin-bottom:18px;
+            box-shadow:0 12px 34px rgba(28,48,91,.055),0 2px 7px rgba(28,48,91,.035);
+            animation:fadeIn .28s ease both;
+        }
+        .logo-area { margin-bottom:30px; }
+        .logo-img { width:48px;height:48px;border-radius:15px;box-shadow:0 5px 14px rgba(36,87,245,.16); }
+        .logo-title { font-size:28px;letter-spacing:-.8px;font-weight:750;color:var(--gb-ink); }
+        .slogan { color:var(--gb-muted);font-size:13px;letter-spacing:.2px; }
+        .btn { min-height:50px;border-radius:16px;font-size:16px;font-weight:650;letter-spacing:.1px; }
+        .btn-primary { background:linear-gradient(135deg,#3268ff 0%,#204fe8 100%);box-shadow:0 7px 16px rgba(36,87,245,.2); }
+        .btn-primary:active { box-shadow:0 3px 8px rgba(36,87,245,.16); }
+        .btn-secondary,.btn-outline { background:#f7f9fd;border:1px solid var(--gb-line);color:#34415a; }
+        .app-header { gap:16px; }
+        .user-block { align-items:center;gap:13px;min-width:0; }
+        .user-avatar { width:54px;height:54px;flex:0 0 54px;border-radius:18px;background:linear-gradient(145deg,#477aff,#1e4be7);font-size:21px;box-shadow:0 6px 15px rgba(36,87,245,.2); }
+        .user-info-block { min-width:0; }
+        .user-info-block h3 { font-size:15px;line-height:1.35;letter-spacing:-.2px;overflow-wrap:anywhere; }
+        .global-id-badge { display:block;width:100%;max-width:100%;margin-top:8px;padding:9px 11px;border-radius:12px;background:#f1f5ff;color:#2858e8;font-size:12px;line-height:1.45; }
+        .app-header > .btn { min-height:42px;flex:0 0 auto;border-radius:13px; }
+        .tabs {
+            display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
+            padding:5px;margin:0 0 24px;border:1px solid #edf0f6;border-radius:17px;background:#f5f7fb;
+        }
+        .tab { border:0!important;border-radius:13px;padding:13px 8px;font-size:14px;font-weight:650;line-height:1.25;color:#818a9d; }
+        .tab.active { background:#fff;color:var(--gb-blue);box-shadow:0 2px 8px rgba(25,45,90,.09); }
+        .section-title { color:var(--gb-ink);font-size:21px;letter-spacing:-.45px;margin-bottom:18px; }
+        .ai-card { background:linear-gradient(135deg,#f1f5ff,#f7f9ff);border:1px solid #e8eeff;border-radius:18px;padding:17px 18px;color:#46536c;font-size:15px;line-height:1.5;margin:18px 0 22px; }
+        .form-group { margin-bottom:20px; }
+        .form-label { color:#34415a;font-size:14px;font-weight:650;margin-bottom:9px; }
+        input,textarea {
+            min-height:54px;padding:15px 16px;border:1.5px solid #e5eaf3;border-radius:16px;
+            background:#f9faff;color:var(--gb-ink);font-size:16px;box-shadow:inset 0 1px 2px rgba(20,35,70,.02);
+        }
+        input::placeholder,textarea::placeholder { color:#a5adbc; }
+        input:focus,textarea:focus { border-color:#6d91ff;background:#fff;box-shadow:0 0 0 4px rgba(36,87,245,.09); }
+        .loan-item,.detail-card { background:#f8faff;border:1px solid #eaf0fa;border-radius:19px; }
+        .loan-item { padding:18px; }
+        .loan-row { gap:12px;line-height:1.45; }
+        .loan-label { color:#8992a4; }
+        .loan-value { color:#26334c;font-weight:650;text-align:right; }
+        .loan-status { padding:6px 11px;font-weight:650; }
+        .signature-canvas { border:1.5px dashed #cbd5e8;border-radius:18px; }
+        .footer { color:#9aa3b3;border-color:#e7ebf3; }
+        .footer a { color:var(--gb-blue); }
+        .modal-content { border:1px solid #e8edf6;box-shadow:0 22px 70px rgba(17,30,60,.2); }
+        @media(max-width:480px) {
+            body { padding:12px; }
+            .card { padding:20px 17px;border-radius:24px;margin-bottom:14px; }
+            .app-header { flex-direction:row;align-items:center; }
+            .user-block { flex:1 1 100%; }
+            .app-header > .btn { margin-left:auto; }
+            .user-info-block h3 { font-size:14px; }
+            .tabs { gap:4px;padding:4px; }
+            .tab { padding:12px 5px;font-size:13px; }
+            .ai-card { padding:15px 16px;font-size:14px; }
+            .btn { min-height:52px; }
+        }
+
     </style>
 </head>
 <body>
